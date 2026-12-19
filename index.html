@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>У КАМЕТЫ — Оптовый склад мебели</title>
+  <meta name="description" content="Оптовый склад мебели У КАМЕТЫ. Белая корпусная мебель со склада: шкафы, кухни, спальни, гостиные. Выгодные цены для партнёров.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Brand (from avatar) */
+      --ink: #1F1A17;
+      --ink-soft: #2E2621;
+      --brown: #8B5E3C;
+      --caramel: #C48A5A;
+      --caramel-pale: #E8D6C4;
+      /* Light base for white furniture */
+      --paper: #F7F4F1;
+      --white: #FFFFFF;
+      --linen: #EFE8E1;
+      --line: #DDD4CB;
+      --muted: #6E6259;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink-soft);
+      background: var(--paper);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+
+    /* Top bar */
+    .topbar { background: #161210; color: #D8CEC5; font-size: 13px; }
+    .topbar .container {
+      min-height: 42px; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 8px 0; flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .topbar-item { display: inline-flex; align-items: center; gap: 8px; color: #D8CEC5; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--caramel); flex: 0 0 auto; }
+    .topbar a:hover { color: #fff; }
+
+    /* Header */
+    .header {
+      background: var(--ink); color: #F5F1ED; position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid rgba(196, 138, 90, 0.18);
+    }
+    .header .container {
+      min-height: 78px; display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; padding: 14px 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 14px; flex: 0 0 auto; }
+    .brand-mark {
+      width: 46px; height: 46px; border-radius: 10px;
+      background: linear-gradient(180deg, #2A2320 0%, #171312 100%);
+      border: 1px solid rgba(196, 138, 90, 0.35);
+      display: grid; place-items: center; color: var(--caramel);
+      font-weight: 800; font-size: 20px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    .brand-name { display: flex; flex-direction: column; line-height: 1.1; padding-top: 2px; }
+    .brand-name strong {
+      font-size: 22px; font-weight: 800; letter-spacing: 0.08em; color: #F6F2EE; text-transform: uppercase;
+    }
+    .brand-name span {
+      margin-top: 5px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: #B9A99B; font-weight: 600;
+    }
+    .nav { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 600; color: #DDD2C8; }
+    .nav a { position: relative; padding: 6px 0; transition: color 0.2s ease; }
+    .nav a:hover { color: #fff; }
+    .nav a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px;
+      background: var(--caramel); transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease;
+    }
+    .nav a:hover::after { transform: scaleX(1); }
+    .header-cta { display: inline-flex; align-items: center; gap: 18px; flex: 0 0 auto; }
+    .phone { font-size: 15px; font-weight: 700; color: #F5F1ED; white-space: nowrap; line-height: 1.25; }
+    .phone small { display: block; font-size: 11px; font-weight: 500; color: #B9A99B; margin-bottom: 2px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 24px; border-radius: 6px; font-family: inherit; font-size: 14px; font-weight: 700;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .btn-primary { background: var(--brown); color: #FFF9F5; box-shadow: 0 2px 10px rgba(139, 94, 60, 0.18); }
+    .btn-primary:hover { background: #9A6A46; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--ink-soft); border-color: #CFC2B5; }
+    .btn-outline:hover { border-color: var(--brown); color: var(--brown); background: rgba(139, 94, 60, 0.04); }
+    .btn-outline-light { background: transparent; color: #F3EDE8; border-color: rgba(243, 237, 232, 0.32); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.06); border-color: rgba(243, 237, 232, 0.6); }
+
+    /* Hero */
+    .hero {
+      background: #F6F1EB;
+      color: var(--ink-soft);
+      position: relative;
+      overflow: hidden;
+      min-height: 680px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 75% at 74% 55%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.0) 70%),
+        radial-gradient(ellipse 40% 45% at 20% 20%, rgba(221, 206, 190, 0.45) 0%, rgba(221,206,190,0.0) 70%),
+        linear-gradient(180deg, #F8F4EF 0%, #F1EBE4 100%);
+    }
+    .hero-glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-glow-a {
+      width: 620px; height: 620px;
+      right: 10%; top: 4%;
+      background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.0) 72%);
+    }
+    .hero-glow-b {
+      width: 320px; height: 320px;
+      left: -40px; bottom: -40px;
+      background: radial-gradient(circle, rgba(196,138,90,0.08) 0%, rgba(196,138,90,0.0) 70%);
+    }
+    .hero-kitchen {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-kitchen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+    }
+    .hero-kitchen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(246,241,235,0.97) 0%, rgba(246,241,235,0.88) 24%, rgba(246,241,235,0.35) 48%, rgba(246,241,235,0.0) 66%);
+      pointer-events: none;
+    }
+    .hero .container {
+      min-height: 720px;
+      display: flex;
+      align-items: flex-start;
+      padding: 56px 0 0;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-copy { padding: 40px 0 24px; max-width: 640px; align-self: flex-start; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--brown); margin-bottom: 22px;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--caramel); }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--ink);
+      max-width: 700px;
+    }
+    .hero h1 .accent { color: var(--brown); }
+    .hero-lead {
+      margin: 24px 0 0;
+      font-size: 17px;
+      line-height: 1.75;
+      color: #5F554D;
+      max-width: 540px;
+    }
+    .hero-actions { margin-top: 34px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .hero-stats {
+      margin-top: 44px;
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+      padding-top: 28px;
+      border-top: 1px solid #DDD2C6;
+    }
+    .stat strong {
+      display: block; font-size: 28px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em;
+    }
+    .stat span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    .hero-note-card {
+      margin-top: 32px;
+      display: inline-block;
+      background: rgba(247, 244, 241, 0.96);
+      color: var(--ink-soft);
+      padding: 18px 22px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.16);
+      border: 1px solid rgba(255,255,255,0.8);
+      backdrop-filter: blur(4px);
+      max-width: 340px;
+    }
+    .hero-note-card strong { display: block; font-size: 15px; font-weight: 800; color: var(--ink); }
+    .hero-note-card span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    .hero-visual {
+      position: relative;
+      min-height: 560px;
+      align-self: stretch;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-visual-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 560px;
+      border-radius: 14px 14px 0 0;
+      overflow: hidden;
+      background: #EAE4DD;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 0;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+    }
+    .hero-visual-frame img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 60%;
+      filter: saturate(0.72) brightness(0.98) contrast(0.98);
+    }
+    .hero-visual-frame::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(31,26,23,0.08) 0%, rgba(31,26,23,0.02) 35%, rgba(31,26,23,0.22) 100%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      position: absolute;
+      left: 28px;
+      bottom: 28px;
+      background: rgba(247, 244, 241, 0.96);
+      color: var(--ink-soft);
+      padding: 18px 22px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      border: 1px solid rgba(255,255,255,0.8);
+      backdrop-filter: blur(4px);
+      max-width: 260px;
+    }
+    .hero-badge strong { display: block; font-size: 15px; font-weight: 800; color: var(--ink); }
+    .hero-badge span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* Trust strip */
+    .trust {
+      background: var(--linen);
+      border-bottom: 1px solid var(--line);
+      padding: 22px 0;
+    }
+    .trust .container {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .trust-item { display: flex; align-items: flex-start; gap: 14px; }
+    .trust-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: #F8F4F0; border: 1px solid #D9CFC4;
+      color: var(--brown);
+      display: grid; place-items: center; flex: 0 0 auto;
+    }
+    .trust-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .trust-item strong { display: block; font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-top: 1px; }
+    .trust-item span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+    /* Section */
+    .section { padding: 84px 0; }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+      margin-bottom: 38px; flex-wrap: wrap;
+    }
+    .section-kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--brown); margin-bottom: 14px;
+    }
+    .section-kicker::before { content: ""; width: 24px; height: 1px; background: var(--brown); }
+    .section-title {
+      margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15;
+      letter-spacing: -0.02em; font-weight: 800; color: var(--ink);
+    }
+    .section-desc { margin: 14px 0 0; font-size: 16px; color: var(--muted); max-width: 620px; line-height: 1.75; }
+    .section-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 14px; font-weight: 700; color: var(--ink-soft); padding-bottom: 4px;
+      border-bottom: 1px solid #CBBBAA; transition: all 0.2s ease;
+    }
+    .section-link:hover { color: var(--brown); border-color: var(--brown); }
+    .section-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+    /* Categories */
+    .categories { background: var(--paper); }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .cat-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+    .cat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(46, 38, 33, 0.08);
+      border-color: #D2C3B4;
+    }
+    .cat-media {
+      aspect-ratio: 4 / 5;
+      background: #F3F1EE;
+      overflow: hidden;
+      position: relative;
+    }
+    .cat-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: saturate(0.35) brightness(1.01);
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+    .cat-card:hover .cat-media img { transform: scale(1.02); filter: saturate(0.5) brightness(1.0); }
+    .cat-tag {
+      position: absolute; top: 16px; left: 16px;
+      background: rgba(255,255,255,0.94); color: var(--ink-soft);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 8px 12px; border-radius: 4px;
+      border: 1px solid rgba(221, 212, 203, 0.8);
+    }
+    .cat-body { padding: 20px 20px 22px; }
+    .cat-body h3 { margin: 0; font-size: 20px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+    .cat-body p { margin: 8px 0 0; font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .cat-meta {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid #EBE3DB;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 13px; font-weight: 700; color: var(--brown);
+    }
+    .cat-meta span { color: #8A7E73; font-weight: 600; }
+    .cat-arrow {
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid #D8CCC0;
+      display: grid; place-items: center; color: var(--brown); transition: all 0.2s ease;
+    }
+    .cat-card:hover .cat-arrow { background: var(--brown); color: #fff; border-color: var(--brown); }
+    .cat-arrow svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+    /* About / wholesale */
+    .wholesale {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .wholesale-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 56px;
+      align-items: center;
+    }
+    .wholesale-media {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #EFEBE6;
+      min-height: 540px;
+      border: 1px solid var(--line);
+    }
+    .wholesale-media img {
+      width: 100%; height: 100%; min-height: 540px; object-fit: cover;
+      filter: saturate(0.25) brightness(1.0);
+    }
+    .wholesale-note {
+      position: absolute; right: 24px; bottom: 24px;
+      background: var(--ink); color: #F2EBE5;
+      padding: 22px 24px; border-radius: 10px; max-width: 280px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.18);
+    }
+    .wholesale-note strong { display: block; font-size: 24px; font-weight: 800; color: #F3CFA9; }
+    .wholesale-note span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.65; color: #D8CCC1; }
+    .feature-list { margin: 32px 0 0; padding: 0; list-style: none; display: grid; gap: 20px; }
+    .feature-list li { display: flex; gap: 16px; align-items: flex-start; }
+    .feature-check {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #F6EFE8; border: 1px solid #E6D6C8; color: var(--brown);
+      display: grid; place-items: center; flex: 0 0 auto; margin-top: 2px;
+    }
+    .feature-check svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .feature-list strong { display: block; font-size: 16px; color: var(--ink); margin-bottom: 4px; }
+    .feature-list span { font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .wholesale-actions { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+    /* CTA banner */
+    .cta {
+      padding: 0 0 84px;
+      background: var(--white);
+    }
+    .cta-box {
+      background: var(--ink);
+      color: #F5F1ED;
+      border-radius: 14px;
+      padding: 44px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-box::before {
+      content: "";
+      position: absolute; right: -60px; top: -60px;
+      width: 260px; height: 260px; border-radius: 50%;
+      border: 1px solid rgba(196, 138, 90, 0.2);
+    }
+    .cta-box::after {
+      content: "";
+      position: absolute; right: 60px; bottom: -90px;
+      width: 200px; height: 200px; border-radius: 50%;
+      border: 1px solid rgba(196, 138, 90, 0.12);
+    }
+    .cta-copy { position: relative; z-index: 1; }
+    .cta-copy h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
+    .cta-copy p { margin: 12px 0 0; color: #D6CCC2; font-size: 16px; line-height: 1.7; max-width: 640px; }
+    .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; position: relative; z-index: 1; flex: 0 0 auto; }
+
+    /* Footer */
+    .footer {
+      background: #161210;
+      color: #D5CAC0;
+      padding: 56px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.5fr) minmax(0, 0.5fr) minmax(0, 0.7fr);
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(221, 212, 203, 0.12);
+    }
+    .footer-brand p { margin: 18px 0 0; color: #AFA399; font-size: 14px; line-height: 1.8; max-width: 340px; }
+    .footer h4 {
+      margin: 0 0 18px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #F0EAE4;
+    }
+    .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .footer li, .footer a { font-size: 14px; color: #BFB3A8; line-height: 1.6; }
+    .footer a:hover { color: #F0EAE4; }
+    .footer-contact li { display: flex; gap: 10px; align-items: flex-start; }
+    .footer-contact .label { color: #8F847A; min-width: 62px; flex: 0 0 auto; }
+    .footer-bottom {
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 22px 0 30px; font-size: 13px; color: #8F847A;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1100px) {
+      .hero-kitchen img { object-position: 58% center; }
+      .hero-kitchen::after { background: linear-gradient(90deg, rgba(246,241,235,0.97) 0%, rgba(246,241,235,0.9) 30%, rgba(246,241,235,0.45) 58%, rgba(246,241,235,0.08) 100%); }
+    }
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .hero { min-height: 620px; }
+      .hero .container { min-height: 620px; padding-top: 38px; padding-bottom: 20px; }
+      .hero-copy { padding: 10px 0 10px; max-width: none; }
+      .hero-kitchen img { object-position: 62% center; opacity: 0.35; }
+      .hero-kitchen::after { background: linear-gradient(90deg, rgba(246,241,235,0.97) 0%, rgba(246,241,235,0.9) 55%, rgba(246,241,235,0.55) 100%); }
+      .wholesale-grid { grid-template-columns: 1fr; gap: 30px; }
+      .wholesale-media { min-height: 400px; order: -1; }
+      .wholesale-media img { min-height: 400px; }
+      .cta-box { flex-direction: column; align-items: flex-start; padding: 34px 28px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(1200px, calc(100% - 40px)); }
+      .topbar-left .hide-mobile { display: none; }
+      .header .container { flex-wrap: wrap; }
+      .header-cta { width: 100%; justify-content: space-between; }
+      .phone small { display: none; }
+      .hero h1 { font-size: 38px; }
+      .hero-lead { font-size: 16px; }
+      .hero-stats { gap: 22px; }
+      .stat { min-width: 90px; }
+      .trust .container { grid-template-columns: 1fr; gap: 18px; }
+      .cat-grid { grid-template-columns: 1fr; }
+      .section { padding: 64px 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .cta { padding-bottom: 64px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-item"><span class="dot"></span>Оптовый склад мебели</span>
+        <span class="topbar-item hide-mobile">Пн–Сб: 9:00–18:00</span>
+        <span class="topbar-item hide-mobile">г. Дербент</span>
+      </div>
+      <a class="topbar-item" href="mailto:info@kameta.ru">info@kameta.ru</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a class="brand" href="#">
+        <div class="brand-mark" aria-hidden="true">К</div>
+        <div class="brand-name">
+          <strong>У Каметы</strong>
+          <span>мебельный склад</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#about">О складе</a>
+        <a href="#partners">Партнёрам</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-cta">
+        <div class="phone">
+          <small>Отдел оптовых продаж</small>
+          +7 (900) 000-00-00
+        </div>
+        <a class="btn btn-primary" href="#price">Получить прайс</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-glow hero-glow-a"></div>
+      <div class="hero-glow hero-glow-b"></div>
+    </div>
+    <div class="hero-kitchen" aria-hidden="true">
+      <img src="kitchen-source.jpg" alt="Белая кухня У Каметы">
+    </div>
+    <div class="container">
+      <div class="hero-copy">
+        <div class="eyebrow">Оптовые поставки мебели</div>
+        <h1>Белая мебель<br>со склада <span class="accent">У Каметы</span></h1>
+        <p class="hero-lead">
+          Корпусная мебель в наличии и под заказ для магазинов, застройщиков и дизайнеров.
+          Чистые белые фасады, стабильные остатки и выгодные оптовые цены.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalog">Смотреть каталог</a>
+          <a class="btn btn-outline" href="#price">Запросить оптовый прайс</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>500+</strong>
+            <span>позиций<br>в ассортименте</span>
+          </div>
+          <div class="stat">
+            <strong>24 ч</strong>
+            <span>отгрузка<br>со склада</span>
+          </div>
+          <div class="stat">
+            <strong>−20%</strong>
+            <span>оптовая выгода<br>для партнёров</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <div class="trust">
+    <div class="container">
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>
+        </div>
+        <div>
+          <strong>Складской запас</strong>
+          <span>Ходовые позиции всегда в наличии</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 7l-8.5 8.5-4-4L4 15"/><path d="M16 7h4v4"/></svg>
+        </div>
+        <div>
+          <strong>Оптовые цены</strong>
+          <span>Выгодные условия для партнёров</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10"/></svg>
+        </div>
+        <div>
+          <strong>Белые фасады</strong>
+          <span>Чистый цвет и аккуратная фурнитура</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-9"/></svg>
+        </div>
+        <div>
+          <strong>Проверенное качество</strong>
+          <span>Контроль сборки и упаковки</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catalog -->
+  <section class="section categories" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Каталог</div>
+          <h2 class="section-title">Популярные категории</h2>
+          <p class="section-desc">Белая корпусная мебель, которая хорошо продаётся в шоурумах и подходит для типовых проектов.</p>
+        </div>
+        <a class="section-link" href="#price">
+          Весь каталог
+          <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="cat-grid">
+        <article class="cat-card">
+          <div class="cat-media">
+            <img src="cat-bedroom.jpg" alt="Белая спальня">
+            <div class="cat-tag">Хит продаж</div>
+          </div>
+          <div class="cat-body">
+            <h3>Спальни</h3>
+            <p>Кровати, шкафы, комоды и тумбы в едином белом стиле.</p>
+            <div class="cat-meta">
+              <span>от 12 моделей</span>
+              <div class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="cat-card">
+          <div class="cat-media">
+            <img src="cat-kitchen.jpg" alt="Белая кухня">
+            <div class="cat-tag">В наличии</div>
+          </div>
+          <div class="cat-body">
+            <h3>Кухни</h3>
+            <p>Светлые кухонные гарнитуры с практичными фасадами.</p>
+            <div class="cat-meta">
+              <span>от 8 моделей</span>
+              <div class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="cat-card">
+          <div class="cat-media">
+            <img src="cat-living.jpg" alt="Белая гостиная мебель">
+          </div>
+          <div class="cat-body">
+            <h3>Гостиные</h3>
+            <p>Стенки, тумбы под ТВ и стеллажи для светлых интерьеров.</p>
+            <div class="cat-meta">
+              <span>от 15 моделей</span>
+              <div class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="cat-card">
+          <div class="cat-media">
+            <img src="cat-wardrobe.jpg" alt="Белый шкаф">
+          </div>
+          <div class="cat-body">
+            <h3>Шкафы</h3>
+            <p>Распашные и вместительные системы хранения под заказ и со склада.</p>
+            <div class="cat-meta">
+              <span>от 20 моделей</span>
+              <div class="cat-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wholesale / about -->
+  <section class="section wholesale" id="about">
+    <div class="container">
+      <div class="wholesale-grid">
+        <div class="wholesale-copy">
+          <div class="section-kicker">О складе</div>
+          <h2 class="section-title">Надёжный поставщик<br>для вашего бизнеса</h2>
+          <p class="section-desc">
+            «У Каметы» — оптовый склад мебели, ориентированный на партнёров. Мы держим на складе
+            востребованные модели в белом цвете, чтобы вы могли быстро комплектовать заказы клиентов.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <div class="feature-check"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-9"/></svg></div>
+              <div>
+                <strong>Ассортимент под спрос</strong>
+                <span>Белая корпусная мебель — универсальная база, которая легко сочетается с любым интерьером.</span>
+              </div>
+            </li>
+            <li>
+              <div class="feature-check"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-9"/></svg></div>
+              <div>
+                <strong>Быстрая отгрузка</strong>
+                <span>Собираем и отгружаем заказы со склада, чтобы вы не задерживали своих покупателей.</span>
+              </div>
+            </li>
+            <li>
+              <div class="feature-check"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-9"/></svg></div>
+              <div>
+                <strong>Работаем с партнёрами</strong>
+                <span>Отдельные условия для мебельных магазинов, комплектаций объектов и дизайнеров.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="wholesale-actions" id="partners">
+            <a class="btn btn-primary" href="#price">Стать партнёром</a>
+            <a class="btn btn-outline" href="#contacts">Связаться со складом</a>
+          </div>
+        </div>
+
+        <div class="wholesale-media">
+          <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=1200&q=80&auto=format&fit=crop" alt="Светлая мебель в интерьере">
+          <div class="wholesale-note">
+            <strong>Оптовая цена</strong>
+            <span>Персональный прайс-лист и условия после заявки — за один рабочий день.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / price request -->
+  <section class="cta" id="price">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-copy">
+          <h2>Получите оптовый прайс-лист</h2>
+          <p>Оставьте заявку — менеджер пришлёт актуальный каталог, остатки на складе и условия сотрудничества для вашего бизнеса.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="tel:+79000000000">Позвонить</a>
+          <a class="btn btn-outline-light" href="mailto:info@kameta.ru">Написать на почту</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">К</div>
+            <div class="brand-name">
+              <strong>У Каметы</strong>
+              <span>мебельный склад</span>
+            </div>
+          </div>
+          <p>Оптовый склад корпусной мебели. Поставки для магазинов, застройщиков и дизайнеров. Белая мебель в наличии.</p>
+        </div>
+
+        <div>
+          <h4>Каталог</h4>
+          <ul>
+            <li><a href="#catalog">Спальни</a></li>
+            <li><a href="#catalog">Кухни</a></li>
+            <li><a href="#catalog">Гостиные</a></li>
+            <li><a href="#catalog">Шкафы</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Компания</h4>
+          <ul>
+            <li><a href="#about">О складе</a></li>
+            <li><a href="#partners">Партнёрам</a></li>
+            <li><a href="#price">Получить прайс</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Контакты</h4>
+          <ul class="footer-contact">
+            <li><span class="label">Телефон</span><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+            <li><span class="label">Почта</span><a href="mailto:info@kameta.ru">info@kameta.ru</a></li>
+            <li><span class="label">Адрес</span><span>г. Дербент</span></li>
+            <li><span class="label">Режим</span><span>Пн–Сб: 9:00–18:00</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 У Каметы. Оптовый склад мебели.</span>
+        <span>Цены и наличие уточняйте у менеджера.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
